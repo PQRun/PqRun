@@ -1,0 +1,33 @@
+[keys] Fee-payer (throwaway, this tab only): HiA41p9XnitQijNNBmF6gzReK6vQCXUaxZuwu4C4inCp
+[keys] XMSS keypair created (n=20, w=16, h=6 — 64 one-time leaves). Vault PDA: 6Njc1cdYG1ioLbs2CYoLRUpKnJDDa1yZZHQVyg9Hwiak https://explorer.solana.com/address/6Njc1cdYG1ioLbs2CYoLRUpKnJDDa1yZZHQVyg9Hwiak?cluster=devnet
+[airdrop] Requesting 0.1 devnet SOL from the PQRun faucet…
+[airdrop] Airdrop sent, confirming… https://explorer.solana.com/tx/ScuCnczgCUTguTrpRP7V45FdJdWV122uA83Xsy9ULgpVBWJGgqyq6r6aVR43DhHtJQHB9CMVPV6cN3amkj1D1Aa?cluster=devnet
+[airdrop] Balance: 0.1 devnet SOL
+[init] Creating XMSS vault + depositing 0.05 devnet SOL…
+[init] Vault created + deposit sent, confirming… https://explorer.solana.com/tx/3yMK3SAtf7k7gSXucojir4UvD1fJjcAR3Jng9SkfWoxG6BoofJvsfKUYqASMAmRgmQmB5gRRvQz7eVqW98M5d43B?cluster=devnet
+[init] Vault balance: 0.0504944 devnet SOL (deposit + rent reserve)
+[withdraw] Signing withdrawal with XMSS leaf 0 (984-byte hash-based signature)…
+[withdraw] XMSS-authorized withdrawal sent, confirming… https://explorer.solana.com/tx/4Zc4jCqdgEE5gY9bDpkxuwN5zYspffpykohYaVTtGyUH4S8D7bQftqhEdBWkbt8AjuQTfgtCne6RVmhKWCQsbPq5?cluster=devnet
+[withdraw] Withdrawn. Payer: 0.0894956 SOL · Vault: 0.0104944 SOL (rent reserve remains)
+[replay] Replaying the same XMSS signature — the program must reject it (leaf 0 already consumed)…
+[replay] Replay rejected at preflight, as designed. One-time leaf cannot authorize twice.
+[done] XMSS flow complete on devnet. Every step above is a real devnet transaction.
+
+PROOF_JSON={
+  "payer": "HiA41p9XnitQijNNBmF6gzReK6vQCXUaxZuwu4C4inCp",
+  "vault": "6Njc1cdYG1ioLbs2CYoLRUpKnJDDa1yZZHQVyg9Hwiak",
+  "program": "soREeBPUmAJ1LFK16oeCdAnjnUhUTjEi8shakfR5oSC",
+  "cluster": "devnet",
+  "rpc": "https://api.devnet.solana.com",
+  "airdropTx": "ScuCnczgCUTguTrpRP7V45FdJdWV122uA83Xsy9ULgpVBWJGgqyq6r6aVR43DhHtJQHB9CMVPV6cN3amkj1D1Aa",
+  "balanceAfterAirdrop": 100000000,
+  "depositTx": "3yMK3SAtf7k7gSXucojir4UvD1fJjcAR3Jng9SkfWoxG6BoofJvsfKUYqASMAmRgmQmB5gRRvQz7eVqW98M5d43B",
+  "vaultBalanceAfterDeposit": 50494400,
+  "withdrawSignatureBytes": 984,
+  "withdrawLeaf": 0,
+  "withdrawTx": "4Zc4jCqdgEE5gY9bDpkxuwN5zYspffpykohYaVTtGyUH4S8D7bQftqhEdBWkbt8AjuQTfgtCne6RVmhKWCQsbPq5",
+  "payerBalanceAfterWithdraw": 89495600,
+  "vaultBalanceAfterWithdraw": 10494400,
+  "replayRejected": true,
+  "replayError": "sendTransaction: {\"code\":-32002,\"message\":\"Transaction simulation failed: Error processing Instruction 0: invalid program argument\",\"data\":{\"accounts\":null,\"err\":{\"InstructionError\":[0,\"InvalidArgument\"]},\"fee\":5000,\"innerInstructions\":null,\"loadedAccountsDataSize\":39025,\"loadedAddresses\":null,\"logs\":[\"Program soREeBPUmAJ1LFK16oeCdAnjnUhUTjEi8shakfR5oSC invoke [1]\",\"Program log: leaf index 0 rejected: next unused leaf is 1 (replay protection)\",\"Program soREeBPUmAJ1LFK16oeCdAnjnUhUTjEi8shakfR5oSC consumed 5989 of 200000 compute units\",\"Program soREeBPUmAJ1LFK16oeCdAnjnUhUTjEi8shakfR5oSC failed: invalid program argument\"],\"postBalances\":null,\"postTokenBalances\":null,\"preBalances\":null,\"preTokenBalances\":null,\"replacementBlockhash\":null,\"returnData\":null,\"unitsConsumed\":5989}}"
+}

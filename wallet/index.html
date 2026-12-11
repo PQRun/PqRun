@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PQRun Wallet — Quantum-safe Solana wallet (devnet)</title>
+<meta name="description" content="A quantum-safe Solana wallet: everyday spending plus an XMSS vault only a hash-based signature can open. Devnet only, experimental.">
+<link rel="stylesheet" href="css/wallet.css">
+</head>
+<body>
+<div class="phone">
+
+  <header class="topbar">
+    <div class="brand"><span class="wordmark">PQ<span>Run</span></span><span class="brand-sub">Wallet</span></div>
+    <div class="chain-switch" role="tablist" aria-label="Chain">
+      <button class="chain active" aria-selected="true">Solana</button>
+      <button class="chain" disabled title="Coming later">Ethereum</button>
+      <button class="chain" disabled title="Coming later">Bitcoin</button>
+    </div>
+  </header>
+
+  <div class="netbar"><span class="dot"></span> Solana <strong>devnet</strong> · experimental · no real money</div>
+
+  <!-- ============ ONBOARDING ============ -->
+  <main id="screen-onboard" class="screen">
+    <h1>Your money,<br>quantum-safe.</h1>
+    <p class="lede">Everyday spending in one pocket. Savings in an XMSS vault that
+      only a hash-based signature can open — the kind a quantum computer
+      cannot forge.</p>
+
+    <div id="onboard-actions">
+      <button id="btn-create" class="btn primary big">Create wallet</button>
+      <button id="btn-import" class="btn ghost big">Import recovery phrase</button>
+      <button id="btn-unlock" class="btn primary big hidden">Unlock wallet</button>
+      <p class="fineprint">Devnet only. Keys are made in this browser and never
+        leave it. Never enter a real mainnet seed here.</p>
+    </div>
+
+    <form id="form-phrase" class="card hidden">
+      <h2 id="phrase-title">Your recovery phrase</h2>
+      <p id="phrase-note" class="muted">Write these 12 words down. Anyone with
+        them can open this wallet. Shown once.</p>
+      <div id="phrase-grid" class="phrase-grid"></div>
+      <textarea id="phrase-input" class="hidden" rows="3" autocomplete="off"
+        autocapitalize="none" spellcheck="false"
+        placeholder="word1 word2 word3 … (12 words)"></textarea>
+      <label class="field">Set a PIN (4–8 digits)
+        <input id="pin-input" type="password" inputmode="numeric" autocomplete="new-password"
+          maxlength="8" placeholder="••••">
+      </label>
+      <p id="phrase-error" class="error hidden"></p>
+      <button type="submit" class="btn primary big" id="phrase-submit">I saved it — continue</button>
+      <button type="button" class="btn ghost" id="phrase-back">Back</button>
+    </form>
+
+    <form id="form-unlock" class="card hidden">
+      <h2>Welcome back</h2>
+      <label class="field">PIN
+        <input id="unlock-pin" type="password" inputmode="numeric" autocomplete="current-password"
+          maxlength="8" placeholder="••••">
+      </label>
+      <p id="unlock-error" class="error hidden"></p>
+      <button type="submit" class="btn primary big">Unlock</button>
+      <button type="button" class="btn ghost" id="unlock-reset">Forgot PIN — start over</button>
+    </form>
+  </main>
+
+  <!-- ============ HOME ============ -->
+  <main id="screen-home" class="screen hidden">
+    <section class="balance-card">
+      <div class="balance-label">Total balance · devnet</div>
+      <div class="balance-big"><span id="bal-total">0.00</span> <small>SOL</small></div>
+      <button id="addr-chip" class="addr-chip" title="Copy address">
+        <span id="addr-short">…</span><span class="copy-tag">COPY</span>
+      </button>
+      <div class="balance-actions">
+        <button id="act-send" class="btn primary">Send</button>
+        <button id="act-receive" class="btn ghost">Receive</button>
+        <button id="act-refresh" class="btn ghost">Refresh</button>
+      </div>
+    </section>
+
+    <section class="shield-card">
+      <div class="shield-ring" id="shield-ring">
+        <svg viewBox="0 0 120 120"><circle class="ring-bg" cx="60" cy="60" r="52"/>
+        <circle class="ring-fg" id="ring-fg" cx="60" cy="60" r="52"/></svg>
+        <div class="shield-num"><span id="shield-score">0</span><small>Shield Score</small></div>
+      </div>
+      <div class="shield-text">
+        <div id="shield-label" class="shield-label">Wide open</div>
+        <p id="shield-why" class="muted"></p>
+        <div class="countdowns">
+          <div><strong id="cd-asset">—</strong><span>days to 31 Mar 2027<br>asset deadline</span></div>
+          <div><strong id="cd-consensus">—</strong><span>days to end-2027<br>Quantumglow</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pockets">
+      <article class="pocket">
+        <header><h3>Spending</h3><span class="tag tag-ed">Ed25519</span></header>
+        <div class="pocket-bal"><span id="bal-spending">0.00</span> <small>SOL</small></div>
+        <p class="muted">Fast everyday pocket. A quantum computer could one
+          day forge this key — keep only spending money here.</p>
+      </article>
+      <article class="pocket vault">
+        <header><h3>Quantum Vault</h3><span class="tag tag-xmss">XMSS</span></header>
+        <div class="pocket-bal"><span id="bal-vault">0.00</span> <small>SOL</small></div>
+        <p class="muted" id="vault-note">Only a hash-based XMSS signature can
+          move this money. <span id="vault-leaves"></span></p>
+        <div id="vault-state" class="vault-state"></div>
+        <div class="pocket-actions">
+          <button id="act-to-vault" class="btn primary">Move to Vault</button>
+          <button id="act-from-vault" class="btn ghost">Withdraw</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="card">
+      <h3>Activity</h3>
+      <ul id="activity" class="activity"><li class="muted">Nothing yet.</li></ul>
+    </section>
+
+    <section class="card">
+      <h3>Recovery if Q-day comes first</h3>
+      <p class="muted">If Ed25519 breaks before you migrate, a signature alone
+        cannot prove the wallet is yours — an attacker would hold the same
+        key. Seed-proof recovery (a hash-based STARK proof of your seed,
+        made on your device) is the way back.</p>
+      <button class="btn ghost" disabled>Seed-proof recovery — coming</button>
+      <p class="fineprint">Devnet experimental. Never type a real seed into
+        any website, including this one.</p>
+    </section>
+
+    <footer class="foot">
+      <p>PQRun Wallet · devnet only · experimental · unaudited.<br>
+      XMSS library and vault program are ours and open. Consensus demo:
+      <a href="../">termphone.com/pqrun</a></p>
+      <button id="btn-lock" class="btn ghost small">Lock wallet</button>
+    </footer>
+  </main>
+
+  <!-- ============ SHEET ============ -->
+  <div id="sheet-backdrop" class="backdrop hidden">
+    <div class="sheet" role="dialog" aria-modal="true">
+      <button id="sheet-close" class="sheet-close" aria-label="Close">×</button>
+      <div id="sheet-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+</div>
+
+<script src="js/vendor/nacl.min.js"></script>
+<script src="js/xmss.js"></script>
+<script src="js/core.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+[package]
+name = "pqrun-vault"
+version = "0.1.0"
+edition = "2021"
+description = "PQRun XMSS vault for Solana devnet — funds released only by a post-quantum hash-based signature"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[dependencies]
+solana-program = "4"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+overflow-checks = true

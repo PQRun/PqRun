@@ -1,0 +1,27 @@
+# Secrets — never commit keypairs, seeds, or env files
+*.env
+.env*
+!*.env.example
+*keypair*.json
+deploy-wallet.json
+faucet-keypair.json
+id.json
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+
+# Rust / Solana build output
+target/
+*.so
+Cargo.lock
+
+# Node
+node_modules/
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PQRun — 100 validators. One tab. Quantum-proof.</title>
+<meta name="description" content="Solana's Alpenglow/Quantumglow consensus running in your browser tab: 100 validators voting with real XMSS hash-based signatures. Kill validators, push adversary stake, run a quantum attack — watch finality survive.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="wordmark">PQ<span>Run</span></div>
+    <div class="tagline">100 validators. One tab. Quantum-proof.</div>
+  </div>
+  <nav class="modes" role="tablist" aria-label="Consensus mode">
+    <button id="mode-alpenglow" class="mode-btn" role="tab">Alpenglow <small>today · BLS votes</small></button>
+    <button id="mode-quantumglow" class="mode-btn active" role="tab">Quantumglow <small>2027 · XMSS votes</small></button>
+    <button id="mode-attack" class="mode-btn danger" role="tab">Quantum Attack <small>EC vs XMSS</small></button>
+  </nav>
+  <div class="transport">
+    <button id="btn-pause" class="icon-btn" title="Pause / resume">Pause</button>
+    <div class="speed-group" role="group" aria-label="Speed">
+      <button class="speed-btn" data-speed="0.5">0.5×</button>
+      <button class="speed-btn active" data-speed="1">1×</button>
+      <button class="speed-btn" data-speed="2">2×</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="stage-card">
+    <div class="stage-head">
+      <div id="stage-title" class="stage-title">Quantumglow consensus — every vote is a real XMSS signature, signed and verified in this tab</div>
+      <div id="stall-banner" class="stall-banner hidden">CHAIN STALLED — honest voting stake below the 60% finality threshold</div>
+    </div>
+    <div class="canvas-wrap">
+      <div id="scene3d"></div>
+      <canvas id="mesh"></canvas>
+      <div id="scene-labels" class="scene-labels hidden">
+        <div id="label-ec" class="scene-label ec"></div>
+        <div id="label-xmss" class="scene-label xmss"></div>
+      </div>
+      <div id="orbit-hint" class="orbit-hint hidden">Drag to orbit · Scroll / pinch to zoom</div>
+      <div id="keygen-overlay" class="keygen-overlay">
+        <div class="keygen-box">
+          <div class="keygen-title">Generating 100 XMSS keypairs</div>
+          <div class="keygen-sub">Real hash-based keys (n=24, w=16, h=5) — computed in your browser, nothing leaves this tab.</div>
+          <div class="progress"><div id="keygen-bar"></div></div>
+          <div id="keygen-count" class="keygen-count">0 / 100</div>
+        </div>
+      </div>
+    </div>
+    <div class="legend" id="legend">
+      <span><i class="dot honest"></i>Honest, voting</span>
+      <span><i class="dot waiting"></i>Waiting</span>
+      <span><i class="dot adversary"></i>Adversary (withholds)</span>
+      <span><i class="dot dead"></i>Offline / killed</span>
+      <span><i class="dot leader"></i>Leader</span>
+    </div>
+  </section>
+
+  <aside class="panel">
+    <div class="stats-grid">
+      <div class="stat"><div class="stat-label">Slot</div><div class="stat-value" id="st-slot">—</div></div>
+      <div class="stat"><div class="stat-label">Finality</div><div class="stat-value"><span id="st-finality">—</span><small> ms</small></div></div>
+      <div class="stat"><div class="stat-label">Voting stake</div><div class="stat-value"><span id="st-stake">—</span><small>%</small></div></div>
+      <div class="stat"><div class="stat-label">Path</div><div class="stat-value small" id="st-path">—</div></div>
+    </div>
+
+    <div class="cert-card">
+      <div class="cert-head">
+        <span>Finality certificate</span>
+        <span id="cert-sigs" class="cert-sigs">—</span>
+      </div>
+      <div class="cert-row">
+        <span class="cert-name" id="cert-name">XMSS signatures</span>
+        <span class="cert-bytes" id="cert-bytes">—</span>
+      </div>
+      <div class="bar"><div id="cert-bar" class="bar-fill xmss"></div></div>
+      <div class="cert-row muted">
+        <span class="cert-name">BLS aggregate (Alpenglow today)</span>
+        <span class="cert-bytes">~1,000 B</span>
+      </div>
+      <div class="bar"><div class="bar-fill bls" style="width:2%"></div></div>
+      <div class="cert-note" id="cert-note">Hash-based signatures are big. That is the honest price of quantum safety — Anza's Ax scheme is designed to shrink this toward packet size.</div>
+    </div>
+
+    <div class="crypto-card">
+      <div class="crypto-row"><span>Real crypto this slot (sign + verify, measured)</span><b id="st-crypto">—</b></div>
+      <div class="crypto-row"><span>XMSS signatures verified in this tab</span><b id="st-verified">0</b></div>
+      <div class="crypto-row"><span>Signature size</span><b id="st-sigsize">—</b></div>
+    </div>
+
+    <div class="controls">
+      <div class="control-row buttons">
+        <button id="btn-kill30" class="ctl-btn danger">Kill 30 validators</button>
+        <button id="btn-revive" class="ctl-btn">Revive all</button>
+      </div>
+      <label class="slider-row">
+        <span>Adversary stake <b id="adv-val">0%</b></span>
+        <input type="range" id="adv-slider" min="0" max="60" value="0" step="1">
+      </label>
+      <label class="slider-row">
+        <span>Network latency <b id="lat-val">60 ms</b></span>
+        <input type="range" id="lat-slider" min="20" max="400" value="60" step="5">
+      </label>
+      <div class="control-row">
+        <span class="ctl-label">Stake distribution</span>
+        <div class="seg-group" role="group" aria-label="Stake distribution">
+          <button id="stake-equal" class="seg-btn active">Equal</button>
+          <button id="stake-skewed" class="seg-btn">Mainnet-like</button>
+        </div>
+      </div>
+      <p class="ctl-note">Votor resilience is 20+20: ~20% adversarial plus ~20% offline. Push adversary + killed past ~40% of stake and finality must stall — try it.</p>
+    </div>
+
+    <div class="log-card">
+      <div class="log-head">Event log</div>
+      <ul id="log"></ul>
+    </div>
+  </aside>
+</main>
+
+<section class="devnet-card" id="devnet">
+  <div class="devnet-head">
+    <h2>Real XMSS transaction — Solana devnet</h2>
+    <span class="devnet-badge">DEVNET ONLY · experimental · unaudited · no real money</span>
+  </div>
+  <p class="devnet-sub">Not a simulation: this tab creates a throwaway fee-payer, requests a devnet
+  airdrop, creates an XMSS vault using our own <b>pqrun-vault</b> program on devnet, deposits
+  0.05 devnet SOL, then withdraws it authorized <b>only</b> by a hash-based XMSS signature
+  (pqrun-xmss, n=20, w=16, h=6). Finally it replays the same signature to prove the program
+  rejects a reused one-time leaf. Every step links to the Solana explorer.</p>
+  <div class="devnet-actions">
+    <button id="btn-devnet" class="ctl-btn devnet-run">Run devnet XMSS flow</button>
+    <span id="devnet-status" class="devnet-status">Keys are generated fresh in this tab and thrown away. Never enter a real seed phrase anywhere.</span>
+  </div>
+  <ul id="devnet-log" class="devnet-log"></ul>
+</section>
+
+<footer>
+  <p><b>Honest note:</b> this is a simulator of Solana's Alpenglow / Quantumglow consensus — real XMSS
+  signatures (pqrun-xmss library, n=24, w=16, h=5 demo parameters), simulated network.
+  Experimental and unaudited; not a validator, not affiliated with Solana Foundation or Anza.
+  Quantumglow's Ax specification conformance is future work. The devnet panel above sends real
+  transactions to Solana <b>devnet</b> only — test SOL with no value, never mainnet.</p>
+</footer>
+
+<script src="js/vendor/three.min.js"></script>
+<script src="js/vendor/nacl.min.js"></script>
+<script src="js/scene3d.js"></script>
+<script src="js/xmss.js"></script>
+<script src="js/devnet.js"></script>
+<script src="js/app.js"></script>
+<script>
+(function () {
+  var btn = document.getElementById('btn-devnet');
+  var logEl = document.getElementById('devnet-log');
+  var status = document.getElementById('devnet-status');
+  function addLog(step, detail, link) {
+    var li = document.createElement('li');
+    var b = document.createElement('b'); b.textContent = step;
+    li.appendChild(b);
+    li.appendChild(document.createTextNode(' ' + detail + ' '));
+    if (link) {
+      var a = document.createElement('a');
+      a.href = link; a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = 'explorer ↗';
+      li.appendChild(a);
+    }
+    logEl.appendChild(li);
+    li.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  btn.addEventListener('click', function () {
+    btn.disabled = true;
+    logEl.innerHTML = '';
+    status.textContent = 'Running — airdrop and confirmations can take a minute…';
+    window.PQDevnet.runFlow({ log: addLog }).then(function (proof) {
+      status.textContent = 'Complete. Vault ' + proof.vault + ' · withdraw tx ' + proof.withdrawTx;
+      btn.disabled = false;
+      btn.textContent = 'Run again (fresh keys)';
+    }).catch(function (err) {
+      addLog('error', String(err && err.message || err) +
+        ' — devnet faucet/RPC limits are common; wait a minute and retry.');
+      status.textContent = 'Stopped with an error (see log). Nothing of value was at risk: devnet only.';
+      btn.disabled = false;
+    });
+  });
+})();
+</script>
+</body>
+</html>

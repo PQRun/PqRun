@@ -1,0 +1,74 @@
+[keys] Fee-payer (throwaway, this tab only): Eci7zSqW3dZHRL5WUuXgJLNjCr1pD9RJGWJHMW1y8ojt
+[keys] XMSS keypair created (n=20, w=16, h=6 — 64 one-time leaves). Vault PDA: 2wHcdGvk8B5Y4TASWtDmR9usPaMupUGpbaTnrATiud3K https://explorer.solana.com/address/2wHcdGvk8B5Y4TASWtDmR9usPaMupUGpbaTnrATiud3K?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+[airdrop] Requesting 0.1 local-validator SOL from the PQRun faucet…
+[airdrop] Airdrop sent, confirming… https://explorer.solana.com/tx/3Yuz8AASY1PEurt39Q1jTh2zG4NfSgBPwAEm6At2WQVNfwRYagu7pV9vmfDgCGpiQJHvN7CYQQFTWpCtVwhCZyE6?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+[airdrop] Balance: 0.1 local-validator SOL
+[init] Creating XMSS vault + depositing 0.05 local-validator SOL…
+[init] Vault created + deposit sent, confirming… https://explorer.solana.com/tx/3vCmKuJVWx5J1C43pkK6vG5MpqJkVtDNxkAx8Qku2GKcfovQiQNcrJ5BSP7bFJuorEbNZ3i9NGkq5ACLrcMCrW4v?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+[init] Vault balance: 0.05133632 local-validator SOL (deposit + rent reserve)
+[withdraw] Signing withdrawal with XMSS leaf 0 (984-byte hash-based signature)…
+[withdraw] XMSS-authorized withdrawal sent, confirming… https://explorer.solana.com/tx/2MRXxDu3fMQzYP6eP5vXMV871uhmxPryRBhkChTMfShmWTV23urzEFmj87AqxpVjwXm6dSpeMCEBn2oXYYTHoYE8?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+[withdraw] Withdrawn. Payer: 0.08865368 SOL · Vault: 0.01133632 SOL (rent reserve remains)
+[replay] Replaying the same XMSS signature — the program must reject it (leaf 0 already consumed)…
+[replay] Replay rejected at preflight, as designed. One-time leaf cannot authorize twice.
+[done] XMSS flow complete on local-validator. Every step above is a real local-validator transaction.
+
+PROOF_JSON={
+  "payer": "Eci7zSqW3dZHRL5WUuXgJLNjCr1pD9RJGWJHMW1y8ojt",
+  "vault": "2wHcdGvk8B5Y4TASWtDmR9usPaMupUGpbaTnrATiud3K",
+  "program": "soREeBPUmAJ1LFK16oeCdAnjnUhUTjEi8shakfR5oSC",
+  "cluster": "local-validator",
+  "rpc": "http://127.0.0.1:8899",
+  "airdropTx": "3Yuz8AASY1PEurt39Q1jTh2zG4NfSgBPwAEm6At2WQVNfwRYagu7pV9vmfDgCGpiQJHvN7CYQQFTWpCtVwhCZyE6",
+  "balanceAfterAirdrop": 100000000,
+  "depositTx": "3vCmKuJVWx5J1C43pkK6vG5MpqJkVtDNxkAx8Qku2GKcfovQiQNcrJ5BSP7bFJuorEbNZ3i9NGkq5ACLrcMCrW4v",
+  "vaultBalanceAfterDeposit": 51336320,
+  "withdrawSignatureBytes": 984,
+  "withdrawLeaf": 0,
+  "withdrawTx": "2MRXxDu3fMQzYP6eP5vXMV871uhmxPryRBhkChTMfShmWTV23urzEFmj87AqxpVjwXm6dSpeMCEBn2oXYYTHoYE8",
+  "payerBalanceAfterWithdraw": 88653680,
+  "vaultBalanceAfterWithdraw": 11336320,
+  "replayRejected": true,
+  "replayError": "sendTransaction: {\"code\":-32002,\"message\":\"Transaction simulation failed: Error processing Instruction 0: invalid program argument\",\"data\":{\"accounts\":null,\"err\":{\"InstructionError\":[0,\"InvalidArgument\"]},\"fee\":5000,\"innerInstructions\":null,\"loadedAccountsDataSize\":39025,\"loadedAddresses\":null,\"logs\":[\"Program soREeBPUmAJ1LFK16oeCdAnjnUhUTjEi8shakfR5oSC invoke [1]\",\"Program log: leaf index 0 rejected: next unused leaf is 1 (replay protection)\",\"Program soREeBPUmAJ1LFK16oeCdAnjnUhUTjEi8shakfR5oSC consumed 4489 of 200000 compute units\",\"Program soREeBPUmAJ1LFK16oeCdAnjnUhUTjEi8shakfR5oSC failed: invalid program argument\"],\"postBalances\":null,\"postTokenBalances\":null,\"preBalances\":null,\"preTokenBalances\":null,\"replacementBlockhash\":null,\"returnData\":null,\"unitsConsumed\":4489}}"
+}
+=== withdraw tx (local validator) ===
+  Block Time: 2026-12-11T04:44:00+05:30
+  Version: legacy
+  Recent Blockhash: 8MxSVgyjpBnCD4Y756JgF3C3nEZugHLUNJ7FMaYtDDmp
+  Signature 0: 2MRXxDu3fMQzYP6eP5vXMV871uhmxPryRBhkChTMfShmWTV23urzEFmj87AqxpVjwXm6dSpeMCEBn2oXYYTHoYE8
+  Account 0: srw- Eci7zSqW3dZHRL5WUuXgJLNjCr1pD9RJGWJHMW1y8ojt (fee payer)
+  Account 1: -rw- 2wHcdGvk8B5Y4TASWtDmR9usPaMupUGpbaTnrATiud3K
+  Account 2: -r-x soREeBPUmAJ1LFK16oeCdAnjnUhUTjEi8shakfR5oSC
+  Instruction 0
+    Program:   soREeBPUmAJ1LFK16oeCdAnjnUhUTjEi8shakfR5oSC (2)
+    Account 0: 2wHcdGvk8B5Y4TASWtDmR9usPaMupUGpbaTnrATiud3K (1)
+    Account 1: Eci7zSqW3dZHRL5WUuXgJLNjCr1pD9RJGWJHMW1y8ojt (0)
+    Data: [1, 0, 90, 98, 2, 0, 0, 0, 0, 0, 0, 0, 0, 247, 99, 204, 54, 143, 159, 121, 162, 185, 9, 201, 109, 74, 30, 182, 214, 2, 125, 130, 49, 138, 145, 137, 133, 19, 136, 101, 152, 201, 128, 66, 163, 33, 126, 246, 206, 163, 72, 123, 198, 219, 231, 11, 29, 22, 7, 190, 135, 200, 210, 169, 115, 252, 116, 183, 195, 3, 125, 225, 253, 41, 186, 95, 150, 67, 143, 2, 130, 17, 227, 49, 84, 91, 41, 53, 232, 121, 157, 76, 230, 4, 118, 243, 144, 171, 106, 183, 254, 134, 122, 18, 176, 136, 52, 0, 145, 120, 152, 188, 237, 153, 134, 212, 78, 163, 119, 223, 46, 57, 203, 146, 41, 77, 130, 232, 52, 203, 129, 15, 172, 172, 214, 79, 23, 62, 61, 234, 93, 178, 217, 132, 209, 3, 106, 37, 128, 33, 133, 104, 142, 154, 112, 155, 248, 37, 170, 232, 157, 41, 213, 195, 117, 81, 137, 28, 143, 117, 144, 252, 39, 81, 82, 161, 116, 149, 15, 90, 119, 44, 80, 233, 113, 50, 190, 209, 49, 180, 56, 144, 5, 114, 80, 86, 93, 179, 178, 169, 107, 36, 113, 95, 96, 156, 188, 196, 67, 216, 163, 116, 3, 174, 236, 168, 117, 214, 29, 58, 99, 95, 201, 44, 218, 187, 192, 128, 137, 210, 188, 164, 234, 208, 27, 55, 100, 220, 135, 179, 13, 27, 190, 68, 94, 218, 146, 179, 10, 216, 23, 117, 234, 11, 109, 240, 41, 1, 243, 151, 33, 17, 50, 149, 72, 183, 1, 233, 137, 108, 217, 70, 109, 89, 106, 202, 8, 151, 3, 80, 100, 10, 8, 130, 39, 133, 114, 216, 66, 34, 144, 110, 222, 78, 255, 166, 42, 92, 200, 55, 179, 181, 71, 46, 254, 166, 248, 160, 241, 160, 246, 124, 28, 56, 244, 149, 51, 247, 209, 108, 95, 241, 104, 61, 96, 32, 2, 64, 27, 241, 197, 123, 25, 81, 117, 30, 234, 219, 94, 181, 86, 89, 2, 141, 200, 44, 48, 30, 245, 224, 141, 133, 24, 104, 102, 12, 33, 31, 56, 198, 84, 46, 223, 173, 221, 78, 29, 155, 156, 203, 213, 66, 40, 254, 248, 11, 181, 195, 15, 81, 130, 92, 116, 146, 52, 38, 235, 163, 193, 149, 139, 22, 64, 74, 17, 245, 232, 108, 169, 241, 73, 5, 225, 5, 130, 176, 10, 134, 124, 43, 221, 150, 40, 126, 46, 4, 86, 205, 230, 172, 238, 174, 117, 152, 226, 203, 143, 255, 75, 197, 103, 104, 203, 60, 64, 177, 183, 106, 162, 178, 201, 220, 224, 171, 254, 237, 79, 21, 253, 137, 221, 146, 85, 113, 186, 29, 106, 118, 238, 122, 65, 177, 183, 111, 75, 87, 244, 105, 181, 75, 26, 140, 157, 31, 119, 206, 67, 188, 154, 98, 227, 51, 121, 34, 72, 130, 168, 147, 47, 110, 211, 39, 149, 65, 140, 113, 147, 150, 8, 193, 113, 196, 11, 211, 150, 82, 206, 38, 227, 43, 68, 55, 178, 11, 177, 211, 15, 156, 160, 163, 184, 173, 22, 88, 103, 3, 92, 37, 5, 34, 221, 228, 181, 148, 111, 228, 196, 78, 29, 0, 88, 7, 190, 13, 42, 164, 137, 132, 167, 86, 82, 209, 118, 110, 147, 71, 10, 209, 4, 219, 235, 164, 42, 232, 70, 224, 196, 3, 70, 115, 234, 158, 222, 65, 218, 103, 161, 168, 159, 186, 198, 210, 45, 134, 67, 230, 112, 71, 128, 120, 45, 156, 251, 144, 134, 46, 214, 2, 129, 55, 121, 162, 79, 10, 244, 98, 11, 137, 185, 147, 36, 60, 127, 245, 147, 10, 173, 70, 206, 113, 208, 19, 236, 58, 212, 177, 55, 228, 13, 100, 154, 71, 78, 207, 146, 120, 27, 253, 177, 248, 58, 244, 158, 227, 116, 150, 73, 252, 102, 212, 198, 106, 214, 125, 75, 128, 37, 55, 22, 109, 120, 193, 9, 31, 108, 246, 164, 98, 130, 201, 17, 146, 128, 73, 36, 118, 36, 107, 21, 51, 107, 17, 7, 254, 39, 231, 225, 18, 51, 159, 111, 87, 244, 110, 100, 202, 174, 248, 178, 213, 122, 254, 151, 57, 214, 163, 95, 172, 19, 246, 111, 42, 54, 172, 154, 42, 216, 110, 185, 212, 29, 114, 181, 182, 243, 147, 207, 5, 127, 24, 169, 215, 196, 119, 92, 165, 174, 83, 148, 24, 193, 28, 18, 56, 65, 185, 103, 222, 7, 150, 202, 229, 141, 169, 189, 84, 148, 174, 115, 24, 163, 191, 20, 124, 137, 38, 226, 155, 119, 62, 68, 118, 171, 238, 103, 107, 83, 204, 179, 82, 111, 45, 28, 10, 194, 95, 215, 33, 95, 26, 180, 134, 74, 232, 242, 67, 57, 29, 140, 135, 71, 137, 247, 28, 139, 254, 202, 143, 63, 135, 112, 67, 163, 232, 216, 33, 85, 105, 69, 251, 42, 158, 179, 208, 4, 40, 66, 231, 215, 182, 11, 179, 119, 205, 228, 5, 140, 3, 251, 201, 228, 31, 69, 91, 238, 171, 107, 89, 234, 152, 248, 214, 0, 206, 139, 31, 226, 205, 142, 38, 46, 14, 151, 142, 75, 155, 160, 250, 106, 120, 138, 56, 38, 124, 152, 8, 106, 124, 189, 111, 240, 10, 131, 223, 72, 150, 248, 54, 9, 227, 226, 123, 135, 100, 177, 217, 69, 57, 20, 97, 13, 147, 34, 16, 209, 148, 19, 1, 30, 2, 90, 149, 77, 135, 170, 82, 238, 252, 7, 124, 126, 170, 235, 163, 111, 212, 110, 166, 80, 233, 230, 17, 253, 109, 251, 184, 236, 32, 154, 29, 73, 228, 19, 122, 1, 113, 8, 205, 119, 123, 114, 109, 210, 23, 188, 115, 69, 129, 34, 85, 172, 104, 142, 220, 104, 74, 250, 225, 152, 157, 160, 41, 24, 142, 129, 196, 182, 255, 164, 237, 70, 255, 79, 8, 250, 164, 186, 250, 5, 36, 180, 115, 192]
+  Status: Ok
+    Fee: ◎0.000005
+    Account 0 balance: ◎0.04865868 -> ◎0.08865368
+    Account 1 balance: ◎0.05133632 -> ◎0.01133632
+    Account 2 balance: ◎0.00114144
+  Compute Units Consumed: 66454
+  Log Messages:
+    Program soREeBPUmAJ1LFK16oeCdAnjnUhUTjEi8shakfR5oSC invoke [1]
+    Program log: XMSS-authorized withdrawal: 40000000 lamports, leaf 0 consumed
+    Program soREeBPUmAJ1LFK16oeCdAnjnUhUTjEi8shakfR5oSC consumed 66454 of 200000 compute units
+    Program soREeBPUmAJ1LFK16oeCdAnjnUhUTjEi8shakfR5oSC success
+
+Confirmed
+=== deposit tx status ===
+Confirmed
+=== vault account ===
+
+Public Key: 2wHcdGvk8B5Y4TASWtDmR9usPaMupUGpbaTnrATiud3K
+Balance: 0.01133632 SOL
+Owner: soREeBPUmAJ1LFK16oeCdAnjnUhUTjEi8shakfR5oSC
+Executable: false
+Rent Epoch: 18446744073709551615
+Length: 64 (0x40) bytes
+0000:   01 75 20 d9  80 98 78 83  30 a8 ec f7  79 ed 7d e6   .u ...x.0...y.}.
+0010:   bf 35 2c e0  3a b3 8a 5f  22 c8 3e 0f  4e a8 19 35   .5,.:.._".>.N..5
+0020:   42 ec 61 77  d1 b8 4c f9  f8 01 00 00  00 fe 00 00   B.aw..L.........
+0030:   00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00   ................
+
